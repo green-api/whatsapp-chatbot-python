@@ -228,6 +228,11 @@ bot.run_forever()
 
 To be notified when a button is pressed, you must use the `bot.router.buttons` object.
 
+Register `@bot.router.buttons()` before a catch-all message handler. The first matching handler wins.
+For interactive replies only, use `@bot.router.buttons(type_message="interactiveButtonsResponse")`.
+`notification.message_text` contains the selected button label. You can also pass a list of response
+types to `type_message`. Only button responses in that list will match.
+
 Link to example: [interactive_buttons.py](./examples/interactive_buttons.py).
 
 
