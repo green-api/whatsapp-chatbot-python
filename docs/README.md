@@ -226,6 +226,11 @@ bot.run_forever()
 
 Чтобы получать уведомления о нажатиях на кнопку, нужно использовать объект `bot.router.buttons`.
 
+Зарегистрируйте `@bot.router.buttons()` до общего обработчика сообщений. Сработает первый подходящий обработчик.
+Для ответов только на интерактивные кнопки используйте `@bot.router.buttons(type_message="interactiveButtonsResponse")`.
+Текст выбранной кнопки доступен в `notification.message_text`. В `type_message` также можно передать список типов
+ответов. Обработчик получит только ответы на кнопки из этого списка.
+
 Ссылка на пример: [interactive_buttons.py](../examples/interactive_buttons.py).
 
 ```

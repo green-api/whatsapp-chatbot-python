@@ -100,14 +100,18 @@ class Observer(_TypedObserver[Notification]):
 
 class ButtonObserver(Observer):
     def add_handler(self, handler: Callable[[Notification], Any], **filters: Any) -> None:
+        """Register a message handler limited to the requested button responses."""
         message_types = [
             "buttonsResponseMessage",
             "templateButtonsReplyMessage",
-            "listResponseMessage"
+            "listResponseMessage",
+            "interactiveButtonsResponse",
         ]
 
         message_type = filters.get("type_message")
-        if message_type not in message_types:
+        if isinstance(message_type, list):
+            filters["type_message"] = [name for name in message_type if name in message_types]
+        elif message_type not in message_types:
             filters["type_message"] = message_types
 
         self.router.message.add_handler(handler, **filters)
